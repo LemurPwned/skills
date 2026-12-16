@@ -27,13 +27,14 @@ Every number traces to a file or script output. Not in a file → not in the rep
 - Claude Docs connector available → a doc tab per report. Otherwise `REPORT-<short-name>.md` next to the results, figures beside it.
 - Amending a report (clarification, user answer to §6) → edit in place, add `**Update (<date>):** <what changed>` where it changed, @-mention the user.
 
-## Structure (fixed — all six sections, this order)
+## Structure (fixed — diagram + six sections, this order)
 
 ```
 # <System>: <what this experiment tests>
 <date> · <author>
 <libraries,simulation-packages used>
 
+## 0. Model at a glance   (diagram)
 ## 1. Hypotheses
 ## 2. Model
 ## 3. Findings
@@ -43,6 +44,24 @@ Every number traces to a file or script output. Not in a file → not in the rep
 ## 5. Limitations and open questions
 ## 6. Assumptions and possible contradictions
 ```
+
+### 0. Model at a glance
+
+First thing in the report, before any text: one scientific schematic of the model and how this experiment changes it. A reader must see what is modelled and what H0, H1… vary without reading further.
+
+Must show:
+- **Physical system**: the stack / sample as layers or blocks (e.g. Pt | Co₁ | Ru(t) | Co₂), with the control variable marked (t_Ru wedge).
+- **Model objects and couplings**: e.g. macrospins m₁, m₂, coupling J1/J2 between them, anisotropy Ku with easy axis per layer, external field H, current j, rf drive, torques (DL/FL) and which layer they act on.
+- **Measurement geometry**: field and current directions with angles (e.g. j at 40° to H), which observable each measurement reads (MOKE → m_z, MR/VDC → m·j, FMR → resonance).
+- **What each hypothesis changes**: the tested term drawn in a distinct colour or dashed, labelled with its hypothesis label (H1: D·(m₁ × m₂) between layers; H2: H_DMI on Co₁ only). Baseline elements in neutral colour.
+- **Fixed / shared / free**: marked on the parameters (legend or symbol), consistent with §2 and §3.
+- One-sentence caption: what the diagram shows and the key change under test.
+
+How:
+- Claude Docs → a drawn widget diagram (`topic.diagram`). Otherwise SVG/PNG next to the report (matplotlib, TikZ or hand-written SVG), embedded at the top.
+- Only elements that exist in the implemented model. No decorative physics that the code does not simulate.
+- Same symbols and labels as §1–§3. Readable in light and dark themes.
+- Model significantly changed → new report, new diagram. Hypothesis added later → update the diagram, not just the text.
 
 ### 1. Hypotheses
 
@@ -144,6 +163,23 @@ E.g. a fit at a thickness with no data, a conclusion the data does not reach, a 
 3. If a model prediction is still useful, give it clearly labelled **prediction, not data**, outside Findings.
 4. Do not quietly fill the gap to satisfy the request.
 
+## Language and naming
+
+Use canonical names so every statement can be checked against the user's notes, the data files and the code. Applies to the report **and** to experiment code (scripts, variables, function names, config keys, column headers, figure labels).
+
+Priority when choosing a name:
+1. **The user's words**: the names the user and the experimentalist use (prompt, notes, file names, previous reports). E.g. user says "J1", "Ku", "VDC lines", "polar" → use exactly those.
+2. **The library's names**: the parameter and function names of the simulation library in use (e.g. cmtj `J1`, `J2`, `Ku`, `Ms`, `alpha`, `Hdl`, `Hfl`, `hoe_direction`). Report parameter = library argument, so a value in a table can be pasted into code.
+3. **Notation from papers discussed with the user** (or standard literature symbols), only when 1 and 2 have no name. Every such symbol is cited at first use: "Λ, effective RKKY period (McKinnon & Heinrich, PRB 104, 024422)", and listed in the §2 name-mapping table with its source. Use the paper's exact symbol and definition; if the definition is adapted (sign, units, normalisation), say how.
+
+Rules:
+- **Never invent symbols or abbreviations** (no new `b_FL`, `f_b`, `κ`, "ear features" unless the user or library already uses them). If a new quantity is truly needed, define it once in §2 with its equation and its code name, and say it is new.
+- **One name per thing** across diagram, text, tables, figure legends, file names and code. No synonyms (not "interlayer exchange" in one place and "J1" in another without linking them once).
+- **Map names when sources differ**: if user, library and literature disagree, add a short table in §2 — user name | library name | symbol | unit | source (citation for paper symbols) — and use the user's name in prose.
+- **Units as the library or data files store them** (e.g. Oe vs A/m, mJ/m² vs J/m²); conversions stated once.
+- **Hypothesis labels** (H0, H1…) and sample names (e.g. `0.97 nm`, `R_1001`) exactly as in §1 and the data files.
+- **Code mirrors the report**: variables, function names and output columns use the same canonical names, so a reader can grep a report term and find the code that produced it.
+
 ## Writing style
 
 - Lead sentence of each section = the result with its number.
@@ -154,7 +190,9 @@ E.g. a fit at a thickness with no data, a conclusion the data does not reach, a 
 
 ## Self-check before handing over
 
+- [ ] Model diagram at the top: system, couplings, geometry, each hypothesis's change highlighted and labelled.
 - [ ] All six sections present, in order.
+- [ ] Names match the user's words and library parameters; no invented symbols; one name per thing in report and code.
 - [ ] Every §3 subsection maps to a §1 label and states *Changed vs H0* and *Assumed / fixed*.
 - [ ] Every §3 subsection has the full figure set and parameter table, same layout and columns.
 - [ ] Significant model change → this is a separate report.

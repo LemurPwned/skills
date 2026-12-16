@@ -20,6 +20,7 @@ npx skills@latest add LemurPwned/skills --list
 - `caveman`
 - `thermo-nuclear-code-quality-review`
 - `deslop`
+- `socratic-tutor`
 
 ## Attribution
 
@@ -31,3 +32,4 @@ These skills are redistributed from their original public sources.
 | `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman) | Julius Brussee |
 | `thermo-nuclear-code-quality-review` | [shaneholloman/cursor-plugins](https://github.com/shaneholloman/cursor-plugins/tree/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review) | Shane Holloman |
 | `deslop` | [shaneholloman/cursor-plugins](https://github.com/shaneholloman/cursor-plugins/tree/main/cursor-team-kit/skills/deslop) | Shane Holloman |
+| `socratic-tutor` | [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor), modified to keep learning notes | Jane Street |
