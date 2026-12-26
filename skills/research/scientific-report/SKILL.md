@@ -14,7 +14,11 @@ Reference case: Pt/Co/Ru/Co, Ru wedge 0.05–1.48 nm, coupled macrospins (J1, J2
 ## Inputs
 
 Read everything before writing:
-- Run dirs `autoresearch/*/`: `*-results.tsv`, `handoff.json`, `evals-summary.md`, fit scripts, `output/*.png`.
+- Run dirs `autoresearch/*/`. List every file first; names and nesting vary between runs:
+  - all `*.tsv` (e.g. `fit-results-fmr.tsv`, `round2-ild.tsv`) and everything in `results/`, at any depth
+  - fit scripts, and all figures under `output/` and `results/`, at any depth
+  - `handoff.json`, `evals-summary.md` and earlier `REPORT*` files, if present; often absent, so never rely on them alone
+  - Several rounds or archived results for one fit → say which one the report uses and why.
 - Raw data and the experimentalist's notes (file conventions, what was measured where, bad runs).
 - Previous reports of this session — needed for model deviations (§2) and comparisons.
 
